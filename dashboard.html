@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Vehicular</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header>
+        <div>
+            <section>
+                <div>
+                    <span id="bienvenido-user"></span>
+                    <button id  = "btn-logout" onclick="logout()">Cerrar Sesion</button>
+                </div>
+            </section>
+        </div>
+
+        <nav>
+            <button onclick="seleccionar('clientes')">Clientes</button>
+            <button onclick="seleccionar('vehiculos')">Vehiculos</button>
+            <button onclick="seleccionar('reservas')">Reservas</button>
+        </nav>
+    </header>
+
+    <div>
+        <main>
+            <!--CLIENTES-->
+            <section id="sec-clientes" class="modulo">
+                <h1>Modulo Clientes</h1>
+                <form id="form-clientes">
+                    <input type="hidden" id="cli._id">
+                    <input type="text" id="cli-cedula" placeholder="Cedula Cliente: " required>
+                    <input type="text" id="cli-nombre" placeholder="Nombre Cliente: " required>
+                    <input type="text" id="cli-apellido" placeholder="Apellido Cliente: " required>
+                    <input type="text" id="cli-ciudad" placeholder="Ciudad: " required>
+                    <input type="email" id="cli-email" placeholder="Email: " required>
+                    <input type="text" id="cli-direccion" placeholder="Direccion: " required>
+                    <input type="text" id="cli-telefono" placeholder="Telefono: " required>
+                    <div>
+                        <label id="into-group"></label>
+                        <input type="date" id="cli-fecha" required>
+                    </div>
+
+                    <button id="btn-save" >Ingresar Informacion</button>
+                    
+                </form>
+                <table>
+                    <thead>
+                        <tr>
+                        <th>Cedula</th>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>Ciudad</th>
+                        <th>Email</th>
+                        <th>Direccion</th>
+                        <th>Telefono</th>
+                        <th>Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody id='tabla-clientes'></tbody>
+                </table>
+            </section>
+            <!--VEHICULOS-->
+            <section id="sec-vehiculos" class="modulo" style="display: none;">
+                <h1>Modulo Vehiculos</h1>
+                <form id="form-vehiculos">
+                    <input type="hidden" id="ve._id">
+                    <input type="text" id="ve-marca" placeholder="Marca: " required>
+                    <input type="text" id="ve-modelo" placeholder="Modelo: " required>
+                    <input type="text" id="ve-fabricacion" placeholder="Año ve-fabricacion: " required>
+                    <input type="text" id="ve-placa" placeholder="Placa: " required>
+                    <input type="text" id="ve-color" placeholder="color: " required>
+                    <input type="text" id="ve-tipo" placeholder="Tipo Vehiculo: " required>
+                    <input type="number" id="ve-kilometraje" placeholder="Kilometraje: " required>
+                    <textarea id="ve-descripcion" required placeholder="Descripcion"></textarea>
+
+                    <button id="btn-save" >Ingresar Informacion</button>
+                    
+                </form>
+                <table>
+                    <thead>
+                       <tr>
+                        <th>Marca</th>
+                        <th>Modelo</th>
+                        <th>Fabricado en</th>
+                        <th>Placa</th>
+                        <th>Color</th>
+                        <th>Tipo Vehiculo</th>
+                        <th>Kilometraje</th>
+                        <th>Descripcion</th>
+                        <th>Acciones</th>
+                    </tr> 
+                    </thead>
+                    <tbody id='tabla-vehiculos'></tbody>
+                </table>
+            </section>
+            <!--RESERVAS-->
+            <section id="sec-reservas" class="modulo" style="display: none;">
+                <h1>Modulo Clientes</h1>
+                <form id="form-reservas">
+                    <input type="hidden" id="re._id">
+                    <input type="text" id="re-codigo" required placeholder="Codigo: ">
+                    <input type="text"id="re-descripcion" required placeholder="Descripcion">
+                    <select id="re-cliente"><option onclick="">Seleccione Cliente</option></select>
+                    <select id="re-vehiculo"><option onclick="">Seleccione Vehiculo</option></select>
+                    <button id="btn-save" >Ingresar Informacion</button>
+                </form>
+                <table>
+                    <thead><tr>
+                        <th>Codigo</th>
+                        <th>Descripcion</th>
+                        <th>Cliente</th>
+                        <th>Vehiculo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                    <tbody id='tabla-reservas'>
+
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+    <script src="/dashboard.js"></script>
+</body>
+</html>
